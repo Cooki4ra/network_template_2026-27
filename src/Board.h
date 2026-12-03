@@ -24,7 +24,7 @@ public:
 	void render();
 	std::vector<Move> update();
 	//void update();
-	void mouseButtonPressed(const sf::Event::MouseButtonPressed* event);
+	void mouseButtonPressed(const sf::Event::MouseButtonPressed* event, int player);
 	void mouseButtonReleased(const sf::Event::MouseButtonReleased* event);
 	void mouseMoved(const sf::Event::MouseMoved* event);
 	void endTurn();
@@ -59,4 +59,6 @@ private:
 	int current_turn;
 
 	std::vector<Move> moves;
+
+	
 };

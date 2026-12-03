@@ -89,11 +89,11 @@ void Board::init()
     current_turn = 0;
 }
 
-void Board::mouseButtonPressed(const sf::Event::MouseButtonPressed* event)
+void Board::mouseButtonPressed(const sf::Event::MouseButtonPressed* event, int player)
 {
     if (hover_tile != nullptr && hover_tile->getPiece() != nullptr)
     {
-        if (hover_tile->getPiece()->getPlayerID() == current_turn)
+        if (hover_tile->getPiece()->getPlayerID() == current_turn && player == current_turn)
         {
             hover_tile->clicked(event, held_piece);
         }

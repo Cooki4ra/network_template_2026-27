@@ -48,5 +48,6 @@ class Game
 	std::vector<sf::Text> chat;
 	std::string user_text;
 
+	int player_number;
 };
 

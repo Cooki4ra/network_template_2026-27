@@ -87,7 +87,7 @@ void Game::render()
 
 void Game::mouseButtonPressed(const sf::Event::MouseButtonPressed* event)
 {
-    board->mouseButtonPressed(event);
+    board->mouseButtonPressed(event, player_number);
     if (game_state == mode::MENU)
     {
         if (host_button->getGlobalBounds().contains(sf::Vector2f(event->position)))
@@ -97,6 +97,7 @@ void Game::mouseButtonPressed(const sf::Event::MouseButtonPressed* event)
             server->init();
             std::thread running_server_thread([&] {server->run(); });
             running_server_thread.detach();
+            player_number = 0;
             game_state = mode::GAME;
             
         }
@@ -107,6 +108,7 @@ void Game::mouseButtonPressed(const sf::Event::MouseButtonPressed* event)
             client->connect();
             std::thread running_client_thread([&] {client->run(); });
             running_client_thread.detach();
+            player_number = 1;
             game_state = mode::GAME;
         }
     }
